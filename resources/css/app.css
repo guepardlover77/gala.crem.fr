@@ -1,0 +1,246 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+/* ────────────────────────────────────────────────────────
+   DESIGN TOKENS — Apple design language (see DESIGN.md)
+   ──────────────────────────────────────────────────────── */
+@theme {
+  /* SF Pro font stack */
+  --font-sans: "SF Pro Text", ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, sans-serif;
+
+  /* ── Action Blue (single interactive accent) ─── */
+  --color-blue-50:  #e8f2fc;
+  --color-blue-100: #cce3f8;
+  --color-blue-200: #99c7f1;
+  --color-blue-300: #66aaeb;
+  --color-blue-400: #338de4;
+  --color-blue-500: #0071e3; /* focus blue */
+  --color-blue-600: #0066cc; /* action blue — primary */
+  --color-blue-700: #005cb8;
+  --color-blue-800: #0050a0;
+  --color-blue-900: #003b7a;
+  --color-blue-950: #002654;
+
+  /* ── Apple ink / canvas grey palette ─── */
+  --color-gray-50:  #f5f5f7; /* canvas-parchment */
+  --color-gray-100: #f0f0f0; /* divider-soft */
+  --color-gray-200: #e0e0e0; /* hairline */
+  --color-gray-300: #cccccc; /* body-muted */
+  --color-gray-400: #999999;
+  --color-gray-500: #7a7a7a; /* ink-muted-48 */
+  --color-gray-600: #7a7a7a;
+  --color-gray-700: #333333; /* ink-muted-80 */
+  --color-gray-800: #1d1d1f; /* ink */
+  --color-gray-900: #1d1d1f; /* ink */
+  --color-gray-950: #000000;
+
+  /* Purple → Action Blue (no second brand color) */
+  --color-purple-50:  #e8f2fc;
+  --color-purple-100: #cce3f8;
+  --color-purple-200: #99c7f1;
+  --color-purple-300: #66aaeb;
+  --color-purple-400: #338de4;
+  --color-purple-500: #0071e3;
+  --color-purple-600: #0066cc;
+  --color-purple-700: #005cb8;
+  --color-purple-800: #003b7a;
+
+  /* Indigo → Apple near-black (inscription nav) */
+  --color-indigo-50:  #f5f5f7;
+  --color-indigo-100: #e8e8ea;
+  --color-indigo-200: #d2d2d7;
+  --color-indigo-300: #aaaaaf;
+  --color-indigo-400: #808085;
+  --color-indigo-500: #555558;
+  --color-indigo-600: #1d1d1f;
+  --color-indigo-700: #1d1d1f;
+  --color-indigo-800: #111111;
+  --color-indigo-900: #000000;
+
+  /* ── Border radius — Apple scale ─── */
+  --radius-xs:   5px;
+  --radius-sm:   8px;    /* compact utility / dark buttons */
+  --radius-md:   11px;   /* pearl capsule */
+  --radius-lg:   18px;   /* store utility cards */
+  --radius-xl:   24px;
+  --radius-2xl:  9999px; /* pill — primary CTA */
+  --radius-3xl:  9999px;
+  --radius-full: 9999px;
+
+  /* ── Shadows — Apple philosophy: flat chrome, depth via surface color ─── */
+  --shadow-sm: 0 1px 0 0 rgba(0, 0, 0, 0.08);
+  --shadow:    0 1px 3px 0 rgba(0, 0, 0, 0.07);
+  --shadow-md: 0 1px 4px 0 rgba(0, 0, 0, 0.09);
+  --shadow-lg: 0 2px 8px 0 rgba(0, 0, 0, 0.10);
+  --shadow-xl: 0 4px 16px 0 rgba(0, 0, 0, 0.10);
+}
+
+/* ────────────────────────────────────────────────────────
+   BASE — Global typography and rendering
+   ──────────────────────────────────────────────────────── */
+@layer base {
+  body {
+    font-size: 17px;
+    line-height: 1.47;
+    letter-spacing: -0.374px;
+    color: #1d1d1f;
+    background-color: #f5f5f7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: "SF Pro Display", system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    color: #1d1d1f;
+  }
+
+  h1 { font-size: 40px; line-height: 1.10; letter-spacing: -0.28px; }
+  h2 { font-size: 34px; line-height: 1.47; letter-spacing: -0.374px; }
+  h3 { font-size: 21px; line-height: 1.19; letter-spacing:  0.231px; }
+
+  a { color: #0066cc; text-decoration: none; }
+  a:hover { color: #0071e3; }
+
+  input, textarea, select, button {
+    font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+    font-size: 17px;
+    letter-spacing: -0.374px;
+  }
+
+  /* System-wide press micro-interaction */
+  button:active,
+  [type="submit"]:active {
+    transform: scale(0.97);
+    transition: transform 0.08s ease;
+  }
+
+  /* Focus ring — Action Blue */
+  button:focus-visible,
+  input:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #0071e3;
+    outline-offset: 2px;
+  }
+  button:focus { outline: none; }
+}
+
+/* ────────────────────────────────────────────────────────
+   COMPONENTS
+   ──────────────────────────────────────────────────────── */
+@layer components {
+
+  /* ── Frosted sub-nav / sticky header ─── */
+  .nav-frosted {
+    background-color: rgba(245, 245, 247, 0.85);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  }
+
+  /* ── Primary pill CTA ─── */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0066cc;
+    color: #ffffff;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.374px;
+    line-height: 1;
+    padding: 11px 22px;
+    border-radius: 9999px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary:hover  { background-color: #0071e3; color: #ffffff; }
+  .btn-primary:active { transform: scale(0.95); }
+
+  /* ── Ghost pill CTA ─── */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: #0066cc;
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: -0.374px;
+    line-height: 1;
+    padding: 10px 21px;
+    border-radius: 9999px;
+    border: 1px solid #0066cc;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover { background-color: rgba(0, 102, 204, 0.06); }
+
+  /* ── Store utility card ─── */
+  .card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 18px;
+    padding: 24px;
+  }
+
+  /* ── Status badge (pill) ─── */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -0.224px;
+    padding: 5px 12px;
+    border-radius: 9999px;
+  }
+
+  /* ── Table / shuttle selection tile ─── */
+  .tile-select {
+    border-width: 2px;
+    border-radius: 18px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.1s ease;
+    font-family: "SF Pro Text", system-ui, -apple-system, sans-serif;
+  }
+  .tile-select:hover:not(:disabled) { transform: scale(1.03); }
+  .tile-select:active:not(:disabled) { transform: scale(0.97); }
+  .tile-select:disabled { cursor: not-allowed; opacity: 0.45; }
+
+  /* ── Modal overlay ─── */
+  .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+  }
+
+  /* ── Flash alerts ─── */
+  .alert {
+    border-radius: 11px;
+    padding: 12px 16px;
+    font-size: 14px;
+    letter-spacing: -0.224px;
+    border-width: 1px;
+  }
+
+  /* ── Footer ─── */
+  .site-footer {
+    background-color: #f5f5f7;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    font-size: 12px;
+    line-height: 1.0;
+    letter-spacing: -0.12px;
+    color: #333333;
+    padding: 20px 16px;
+  }
+}
